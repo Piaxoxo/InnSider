@@ -106,6 +106,50 @@ export const hours = {
   kitchenNote: 'Küche Mo – Fr bis 19:00',
 } as const
 
+/* ─────────────────────────────────────────────────────────────────────────
+   Die Schließzeit.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/**
+ * Eine Zeit, in der nicht aufgesperrt ist — so, wie der Gast sie erfährt.
+ *
+ * Steht hier eine Pause, übernimmt sie den Auftakt der Seite, ersetzt im Band
+ * die Offen-Anzeige und tritt an der Wochenkarte an die Stelle des
+ * Telefonhinweises. Eine einzige Stelle für alle drei, damit die Seite nicht an
+ * einem Ort „Winterpause" und am nächsten „Jetzt geöffnet" behaupten kann.
+ *
+ * `null` heißt: ganz normaler Betrieb. Nach der Pause muss hier nichts
+ * aufgeräumt werden — sie verschwindet am Stichtag von selbst (siehe
+ * `lib/pause.ts`); das `null` ist nur für den Fall, dass eine angekündigte
+ * Pause vorzeitig abgesagt wird.
+ */
+export interface Pause {
+  /** Das große Wort. Steht im Auftakt aus Goldstaub und im Band. */
+  title: string
+  /** Die zweite Zeile: wann es weitergeht. Mit ausgeschriebenem Datum. */
+  line: string
+  /**
+   * Erster Tag, an dem wieder offen ist — YYYY-MM-DD in Wiener Zeit.
+   * Ab Mitternacht dieses Tages ist von der Pause nichts mehr zu sehen.
+   */
+  until: string
+  /** An der Wochenkarte, wo sonst der Hinweis aufs Telefon steht. */
+  menuNote: string
+  /** Der Knopf, der den Auftakt überspringt. */
+  skip: string
+}
+
+export const pause: Pause | null = {
+  title: 'Winterpause',
+  // Geschütztes Leerzeichen zwischen Tag und Monat: „11." darf nie allein am
+  // Zeilenende stehenbleiben.
+  line: 'Wir freuen uns auf Sie ab Montag, 11.\u00A0Jänner.',
+  until: '2027-01-11',
+  menuNote:
+    'Wir machen Winterpause. Ab Montag, 11.\u00A0Jänner, steht hier wieder der Mittagsteller der Woche.',
+  skip: 'Weiter zur Seite',
+}
+
 export const nav = [
   { id: 'hero', label: 'Willkommen', index: '01' },
   { id: 'dream', label: 'Die Vision', index: '02' },

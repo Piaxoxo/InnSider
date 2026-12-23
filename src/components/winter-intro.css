@@ -1,0 +1,179 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Der Auftakt während einer Schließzeit.
+
+   Dieselbe dunkle Fläche wie der gewöhnliche Vorhang, damit es wie ein Teil
+   des Auftakts wirkt und nicht wie ein aufgeklebtes Fenster. Alles darin tritt
+   nacheinander auf: das Wort gerinnt aus Staub, die Zeile steigt herauf, der
+   Haarstrich zieht sich darunter.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.winter {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  background: radial-gradient(90% 70% at 50% 30%, #191410, #0a0908 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  cursor: pointer;
+}
+
+/* Die Zeichenfläche liegt über dem ganzen Raum, damit der Staub von weit her
+   kommen und beim Abgang nach oben abtreiben kann. Klicks gehen durch sie
+   hindurch — die Fläche darunter nimmt sie entgegen. */
+.winter__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Beim Abgang verblassen die Zeilen mit dem Staub, nicht nach ihm. */
+.winter.is-out .winter__inner {
+  opacity: 0;
+}
+
+.winter__inner {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.55s var(--ease-lux);
+  width: min(92vw, 1000px);
+  padding: 0 var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.winter__overline {
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+}
+.winter.is-running .winter__overline {
+  animation: winter-in 1.4s var(--ease-lux) 0.2s forwards;
+}
+
+/* Der Platz, an dem sich der Staub sammelt. Er bleibt leer — gezeichnet wird
+   auf der Fläche darüber. Seine Maße sagen dem Staub, wie groß das Wort wird
+   und wo es steht, und halten die Zeile darunter ruhig, während es entsteht. */
+.winter__stage {
+  position: relative;
+  width: 100%;
+  height: clamp(6rem, 17vw, 12rem);
+  margin-top: clamp(1.6rem, 5vh, 3.4rem);
+}
+
+/* Nur dort zu sehen, wo Bewegung abbestellt ist: dann steht das Wort gesetzt
+   da, in denselben Tönen, die der Staub sonst trägt. */
+.winter__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 11vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  background: linear-gradient(100deg, var(--gold), var(--gold-bright) 45%, var(--amber));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.winter__line {
+  margin: clamp(1.4rem, 4vh, 2.6rem) 0 0;
+  max-width: 44ch;
+  /* Bricht die Zeile doch, dann in zwei gleich lange Hälften statt in eine
+     volle und ein Wort. */
+  text-wrap: balance;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 0.9rem + 1.1vw, 1.8rem);
+  line-height: 1.45;
+  color: var(--ink);
+  opacity: 0;
+}
+.winter.is-running .winter__line {
+  animation: winter-up 1.5s var(--ease-lux) 1.6s forwards;
+}
+
+.winter__rule {
+  width: clamp(4rem, 12vw, 9rem);
+  height: 1px;
+  margin-top: clamp(1.4rem, 4vh, 2.4rem);
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+}
+.winter.is-running .winter__rule {
+  animation: winter-rule 1.6s var(--ease-lux) 2.4s forwards;
+}
+
+.winter__skip {
+  margin-top: clamp(2rem, 6vh, 3.6rem);
+  padding: 0.4rem 0;
+  background: none;
+  border: 0;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  cursor: pointer;
+  opacity: 0;
+  transition: color var(--dur-med) var(--ease-lux);
+}
+.winter.is-running .winter__skip {
+  animation: winter-in 1.2s var(--ease-lux) 3s forwards;
+}
+
+.winter__skip:hover,
+.winter__skip:focus-visible {
+  color: var(--gold-bright);
+}
+
+@keyframes winter-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes winter-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes winter-rule {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Ohne Bewegung steht alles sofort und vollständig da — derselbe Satz, nur
+   ohne Auftritt. */
+@media (prefers-reduced-motion: reduce) {
+  .winter__overline,
+  .winter__line,
+  .winter__skip {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+  .winter__rule {
+    transform: scaleX(1);
+    animation: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { hours } from '../content/site'
+import { usePause } from '../lib/pause'
 import { viennaNow } from '../lib/vienna'
 import './hours.css'
 
@@ -30,6 +31,7 @@ function isOpenNow(): boolean | null {
 
 export function Hours() {
   const [open, setOpen] = useState<boolean | null>(null)
+  const pause = usePause()
 
   useEffect(() => {
     const tick = () => setOpen(isOpenNow())
@@ -41,6 +43,18 @@ export function Hours() {
 
   return (
     <aside className="hours" aria-label={hours.label}>
+      {/* Steht eine Schließzeit an, gehört sie über die Zeiten und nicht neben
+          sie: sonst behauptet dasselbe Band zugleich „Winterpause" und
+          „Jetzt geöffnet". Die Zeiten bleiben darunter als Auskunft stehen,
+          die Offen-Anzeige weicht. */}
+      {pause && (
+        <p className="hours__pause">
+          <span className="hours__pause-title">{pause.title}</span>
+          <span className="hours__pause-sep" aria-hidden="true" />
+          <span className="hours__pause-line">{pause.line}</span>
+        </p>
+      )}
+
       <div className="hours__inner">
         <span className="hours__label meta">{hours.label}</span>
 
@@ -56,7 +70,7 @@ export function Hours() {
 
         <div className="hours__side">
           <span className="hours__kitchen">{hours.kitchenNote}</span>
-          {open !== null && (
+          {!pause && open !== null && (
             <span className={`hours__state ${open ? 'is-open' : ''}`}>
               <span className="hours__dot" aria-hidden="true" />
               {open ? hours.openLabel : hours.closedLabel}

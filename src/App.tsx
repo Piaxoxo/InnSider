@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, lazy, Suspense } from 'react'
 import { AtmosphereGate } from './three/AtmosphereGate'
 import { Loader } from './components/Loader'
+import { WinterIntro } from './components/WinterIntro'
 import { Nav } from './components/Nav'
 import { Cursor } from './components/Cursor'
 import { CallButton } from './components/CallButton'
@@ -19,6 +20,7 @@ import { Gallery } from './chapters/Gallery'
 import { Events } from './chapters/Events'
 import { Reservation } from './chapters/Reservation'
 import { Legal } from './legal/Legal'
+import { usePause } from './lib/pause'
 import { useRoute, deepLinkSection } from './lib/useRoute'
 import { useRouteTransition } from './lib/useRouteTransition'
 import { initSmoothScroll, startScroll, stopScroll, scrollToId, ScrollTrigger } from './lib/scroll'
@@ -64,6 +66,10 @@ export default function App() {
 
 /** The full nine-chapter cinematic scroll. */
 function HomeShell() {
+  // Während einer Schließzeit übernimmt deren Auftakt den Vorhang, statt sich
+  // dahinter zu stellen — sonst wartet der Gast zweimal.
+  const pause = usePause()
+
   // Skip the overture if it already played this session (returning from legal),
   // or when the URL asks for a specific chapter — someone arriving straight at
   // #reservation wants the table, not the curtain.
@@ -142,7 +148,12 @@ function HomeShell() {
 
       <AtmosphereGate />
       <Cursor />
-      {!seen.current && <Loader onDone={handleLoaded} />}
+      {!seen.current &&
+        (pause ? (
+          <WinterIntro pause={pause} onDone={handleLoaded} />
+        ) : (
+          <Loader onDone={handleLoaded} />
+        ))}
       <Nav visible={ready} />
       <BookingOverlay />
       <EventEnquiry />

@@ -6,6 +6,7 @@ import { gsap, scrollToId } from '../lib/scroll'
 import { openBooking } from '../lib/booking'
 import { prefersReducedMotion } from '../lib/useReducedMotion'
 import { menu, weekly, booking, contact } from '../content/site'
+import { usePause } from '../lib/pause'
 import { useCurrentSheet } from '../lib/weeklyPlan'
 import { useMenuFeed } from '../lib/useMenuFeed'
 import { media } from '../content/assets'
@@ -55,7 +56,14 @@ export function Menu() {
   // zuständig. Nur wenn sie nichts schickt oder nicht erreichbar ist, bleibt
   // der eingetragene Stand aus site.ts stehen, damit die Karte nie leer ist.
   const feed = useMenuFeed()
-  const sheet = feed.weekly ?? planned
+
+  // Eine Schließzeit sticht beides. Bei kalter Küche gibt es keinen
+  // Mittagsteller der Woche — auch dann nicht, wenn die App weiter eine Woche
+  // schickt, weil dort noch niemand nachgezogen hat. Die ganze Speisekarte
+  // darunter bleibt selbstverständlich stehen: sie hängt an keinem Datum, und
+  // wer vorausplant, will sie lesen.
+  const paused = usePause()
+  const sheet = paused ? null : (feed.weekly ?? planned)
   const expired = !sheet
   const sections = feed.sections ?? menu.sections
 
@@ -138,23 +146,30 @@ export function Menu() {
           <div className="menu__weekly-head">
             <span className="overline">{weekly.label}</span>
             <h3 className="menu__weekly-title">{weekly.title}</h3>
-            <p className="menu__weekly-when">
-              {sheet && (
-                <>
-                  {weekly.periodPrefix} {sheet.period}
-                  <br />
-                </>
-              )}
-              {sheet?.hours ?? weekly.hours}
-            </p>
+            {/* Die Mittagszeit nur, solange sie auch gilt — „Von 11:30 bis
+                15:00" unter einem Pausenhinweis wäre ein Versprechen. */}
+            {!paused && (
+              <p className="menu__weekly-when">
+                {sheet && (
+                  <>
+                    {weekly.periodPrefix} {sheet.period}
+                    <br />
+                  </>
+                )}
+                {sheet?.hours ?? weekly.hours}
+              </p>
+            )}
           </div>
 
           {expired ? (
             <div className="menu__weekly-body menu__weekly-body--stale">
-              <p className="menu__weekly-note-stale">{weekly.staleNote}</p>
-              <a className="menu__weekly-phone" href={contact.phoneHref} target="_top">
-                {contact.phone}
-              </a>
+              <p className="menu__weekly-note-stale">{paused ? paused.menuNote : weekly.staleNote}</p>
+              {/* Kein Verweis aufs Telefon, solange niemand abhebt. */}
+              {!paused && (
+                <a className="menu__weekly-phone" href={contact.phoneHref} target="_top">
+                  {contact.phone}
+                </a>
+              )}
               <p className="menu__weekly-ways">
                 <button type="button" onClick={() => scrollToId('menu-karte')}>
                   {weekly.staleCardCta}

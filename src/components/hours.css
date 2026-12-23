@@ -22,6 +22,46 @@
   -webkit-backdrop-filter: blur(6px);
 }
 
+/* Die Schließzeit, über den Zeiten. Eine Zeile, zwei Stimmen: das Wort in
+   Gold, dahinter in Ruhe, wann es weitergeht. */
+.hours__pause {
+  max-width: var(--maxw);
+  margin: 0 auto clamp(0.8rem, 2vh, 1.2rem);
+  padding-bottom: clamp(0.8rem, 2vh, 1.2rem);
+  border-bottom: 1px solid var(--line-strong);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem clamp(0.8rem, 2vw, 1.2rem);
+  text-align: center;
+}
+
+.hours__pause-title {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+
+/* Ein Haarstrich statt eines Trennpunkts — derselbe Gedanke wie überall sonst
+   auf der Seite. */
+.hours__pause-sep {
+  width: clamp(1.2rem, 4vw, 2.4rem);
+  height: 1px;
+  background: var(--line-strong);
+  align-self: center;
+}
+
+.hours__pause-line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1rem, 0.94rem + 0.4vw, 1.25rem);
+  color: var(--ink);
+}
+
 .hours__inner {
   max-width: var(--maxw);
   margin: 0 auto;
@@ -134,6 +174,17 @@
 
 /* Schmal: untereinander, die Zeiten zuerst. */
 @media (max-width: 900px) {
+  /* Gestapelt steht das Wort über der Zeile, nicht daneben — dann trennt der
+     Umbruch, und der Haarstrich hinge nur hinterher. */
+  .hours__pause {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .hours__pause-sep {
+    display: none;
+  }
+
   .hours__inner {
     grid-template-columns: 1fr;
     gap: 0.9rem;
