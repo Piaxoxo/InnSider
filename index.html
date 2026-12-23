@@ -34,7 +34,18 @@
     <meta name="twitter:description" content="Mehr als ein Restaurant – ein Ort zum Erleben und Erinnern. Wurmbstraße 36, 1120 Wien." />
     <meta name="twitter:image" content="https://inn-sider.vercel.app/media/innsider-facade-guests.jpg" />
 
-    <!-- Local-business structured data -->
+    <!-- Local-business structured data.
+
+         ACHTUNG, zweite Stelle: `specialOpeningHoursSpecification` unten hält
+         dieselbe Schließzeit wie `pause` in src/content/site.ts. Ändert sich
+         die eine, muss die andere mit. Sie steht hier und nicht nur dort, weil
+         die Anwendung sie erst nach dem Start einsetzen könnte und ein Teil
+         der Crawler kein JavaScript ausführt.
+
+         Öffnungszeiten „00:00 bis 00:00" sind Googles Schreibweise für
+         „geschlossen". `validThrough` ist der letzte geschlossene Tag, nicht
+         der erste wieder offene — der Eintrag läuft dadurch von selbst aus
+         und muss nach der Pause nicht entfernt werden. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -67,6 +78,15 @@
             "dayOfWeek": ["Saturday", "Sunday"],
             "opens": "07:30",
             "closes": "11:00"
+          }
+        ],
+        "specialOpeningHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "opens": "00:00",
+            "closes": "00:00",
+            "validFrom": "2026-12-23",
+            "validThrough": "2027-01-10"
           }
         ]
       }

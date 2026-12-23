@@ -131,6 +131,12 @@ export interface Pause {
   /**
    * Erster Tag, an dem wieder offen ist — YYYY-MM-DD in Wiener Zeit.
    * Ab Mitternacht dieses Tages ist von der Pause nichts mehr zu sehen.
+   *
+   * ACHTUNG, zweite Stelle: Für Suchmaschinen steht dieselbe Schließzeit noch
+   * einmal in index.html, als `specialOpeningHoursSpecification`. Sie kann
+   * nicht von hier kommen, weil ein Teil der Crawler kein JavaScript
+   * ausführt. Ändert sich das Datum, gehört es dort mitgeändert — `until`
+   * minus einen Tag, denn dort steht der letzte geschlossene Tag.
    */
   until: string
   /** An der Wochenkarte, wo sonst der Hinweis aufs Telefon steht. */
