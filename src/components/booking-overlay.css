@@ -115,6 +115,23 @@
 
 /* The tool itself. A dark bed underneath, so the moment before it paints
    reads as part of the panel rather than as a white flash. */
+/* Der Pausenhinweis über dem Werkzeug. Gold auf dunklem Grund, eine Zeile,
+   zwischen Kopf und Rahmen — er soll gelesen werden, bevor jemand im Kalender
+   einen Tag wählt, und das Werkzeug trotzdem nicht kleiner machen. */
+.bookov__pause {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.7rem clamp(1rem, 3vw, 1.6rem);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(201, 169, 106, 0.1), transparent);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--gold-bright);
+  text-align: center;
+}
+
 .bookov__stage {
   position: relative;
   flex: 1 1 auto;

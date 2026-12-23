@@ -135,6 +135,14 @@ export interface Pause {
   until: string
   /** An der Wochenkarte, wo sonst der Hinweis aufs Telefon steht. */
   menuNote: string
+  /**
+   * Über dem Reservierungswerkzeug.
+   *
+   * Das Werkzeug ist eine eigene Anwendung in einem Rahmen; welche Tage ihr
+   * Kalender freigibt, entscheidet sie selbst, und die Seite kann ihr da nicht
+   * hineinreden. Gesagt werden kann es trotzdem.
+   */
+  bookingNote: string
   /** Der Knopf, der den Auftakt überspringt. */
   skip: string
 }
@@ -147,6 +155,7 @@ export const pause: Pause | null = {
   until: '2027-01-11',
   menuNote:
     'Wir machen Winterpause. Ab Montag, 11.\u00A0Jänner, steht hier wieder der Mittagsteller der Woche.',
+  bookingNote: 'Winterpause bis 10.\u00A0Jänner — reservieren Sie für die Zeit danach.',
   skip: 'Weiter zur Seite',
 }
 

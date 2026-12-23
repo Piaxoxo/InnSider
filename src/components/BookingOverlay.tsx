@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { booking, site } from '../content/site'
 import { onBooking, closeBooking } from '../lib/booking'
+import { usePause } from '../lib/pause'
 import { startScroll, stopScroll } from '../lib/scroll'
 import './booking-overlay.css'
 
@@ -20,6 +21,7 @@ export function BookingOverlay() {
   // should not throw the guest back to an empty form.
   const [touched, setTouched] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const pause = usePause()
 
   useEffect(
     () =>
@@ -86,6 +88,11 @@ export function BookingOverlay() {
                 <span aria-hidden="true">✕</span>
               </button>
             </header>
+
+            {/* Der Kalender gehört der Reservierungs-App; welche Tage er
+                freigibt, kann die Seite nicht bestimmen. Sagen lässt es sich
+                trotzdem, bevor jemand einen Tag in der Pause wählt. */}
+            {pause && <p className="bookov__pause">{pause.bookingNote}</p>}
 
             <div className="bookov__stage">
               {touched && (
